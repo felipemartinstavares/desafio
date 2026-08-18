@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Scaffold
@@ -47,7 +48,8 @@ fun Greeting(mensagem:String, modifier: Modifier = Modifier) {
 
 @Composable
 fun Conteudo(modifier: Modifier = Modifier) {
-    Column {
+    Column(modifier = Modifier.fillMaxSize(), Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Identificacao(R.drawable.ic_launcher_background, "Felipe", "Desafio")
         Contatos("+00 (00) 000 000", "@ffelipe", "felipe@gmail.com")
     }
@@ -86,7 +88,7 @@ fun ItemPreview() {
 @Composable
 fun Identificacao(imagem: Int , nome: String, titulo: String) {
     val imagemPainter = painterResource(imagem)
-    Column {
+    Column() {
         Image(
             painter = imagemPainter,
             null
