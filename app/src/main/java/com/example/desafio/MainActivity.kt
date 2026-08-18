@@ -9,6 +9,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.desafio.ui.theme.DesafioTheme
 
 class MainActivity : ComponentActivity() {
@@ -38,42 +40,67 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable
-fun Greeting(mensagem:String, modifier: Modifier = Modifier) {
-    Text(
-        text = mensagem,
-        modifier = modifier
-    )
-}
+
 
 @Composable
 fun Conteudo(modifier: Modifier = Modifier) {
-    Column(modifier = Modifier.fillMaxSize(), Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
+    Column(modifier = Modifier.fillMaxSize().padding(6.dp),
+        Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Identificacao(R.drawable.ic_launcher_background, "Felipe", "Desafio")
-        Contatos("+00 (00) 000 000", "@ffelipe", "felipe@gmail.com")
+        Contatos("+00 (00) 000 000", "@ffelipe",
+            "felipe@gmail.com",
+        )
     }
 }
 
 @Composable
 fun Contatos(numero: String, midia: String, email: String) {
-    Column  {
-        Item(R.drawable.ic_launcher_background, numero)
-        Item(R.drawable.ic_launcher_background, midia)
-        Item(R.drawable.ic_launcher_background, email)
+    Column(
+        verticalArrangement = Arrangement.Bottom,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth().fillMaxHeight(1f)
+    )  {
+        Column() {
+            Item(R.drawable.ic_launcher_background,
+                numero)
+            Item(R.drawable.ic_launcher_background,
+                midia)
+            Item(R.drawable.ic_launcher_background,
+                email)
+        }
     }
 }
 
 @Composable
-fun Item(icone: Int, mensagem: String) {
+fun Item(icone: Int, mensagem: String, modifier: Modifier = Modifier) {
     val imagem = painterResource(icone)
-    Row(horizontalArrangement = Arrangement.Center) {
+    Row(verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center) {
         Image(
             painter = imagem,
             null,
             modifier = Modifier.size(20.dp)
         )
-        Greeting(mensagem)
+        Text(mensagem, modifier = Modifier.padding(6.dp),
+            fontSize = 16.sp
+        )
+    }
+}
+
+@Composable
+fun Identificacao(imagem: Int , nome: String, titulo: String) {
+    val imagemPainter = painterResource(imagem)
+    Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.5f),
+        Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        Image(
+            painter = imagemPainter,
+            null,
+            modifier = Modifier.padding(6.dp)
+        )
+        Text(nome, fontSize = 32.sp, modifier = Modifier.padding(6.dp))
+        Text(titulo)
     }
 }
 
@@ -85,19 +112,6 @@ fun ItemPreview() {
     }
 }
 
-@Composable
-fun Identificacao(imagem: Int , nome: String, titulo: String) {
-    val imagemPainter = painterResource(imagem)
-    Column() {
-        Image(
-            painter = imagemPainter,
-            null
-        )
-        Greeting(nome)
-        Greeting(titulo)
-    }
-}
-
 @Preview
 @Composable
 fun ContatosPreview() {
@@ -106,7 +120,7 @@ fun ContatosPreview() {
     }
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
 fun ConteudoPreview() {
     DesafioTheme {
@@ -116,8 +130,8 @@ fun ConteudoPreview() {
 
 // @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun TextPreview() {
     DesafioTheme {
-        Greeting("Android")
+        Text("Android")
     }
 }
