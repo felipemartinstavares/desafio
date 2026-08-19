@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -60,7 +61,7 @@ fun Contatos(numero: String, midia: String, email: String) {
     Column(
         verticalArrangement = Arrangement.Bottom,
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxWidth().fillMaxHeight(1f)
+        modifier = Modifier.fillMaxWidth().fillMaxHeight(0.80f)
     )  {
         Column() {
             Item(R.drawable.ic_launcher_background,
@@ -92,15 +93,15 @@ fun Item(icone: Int, mensagem: String, modifier: Modifier = Modifier) {
 @Composable
 fun Identificacao(imagem: Int , nome: String, titulo: String) {
     val imagemPainter = painterResource(imagem)
-    Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.5f),
+    Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.75f),
         Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         Image(
             painter = imagemPainter,
             null,
             modifier = Modifier.padding(6.dp)
         )
-        Text(nome, fontSize = 32.sp, modifier = Modifier.padding(6.dp))
-        Text(titulo)
+        Text(nome, fontSize = 32.sp, modifier = Modifier)
+        Text(titulo, fontWeight = FontWeight.Bold)
     }
 }
 
